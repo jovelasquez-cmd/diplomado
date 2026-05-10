@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App de Autoayuda y Soporte</title>
+
+  <style>
+    /* === ESTILOS VISUALES (CSS) === */
+        /* Fondo simulando el entorno fuera del celular */
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #e9ecef; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+        }
+
+        /* Contenedor principal que simula la pantalla del celular */
+        #app-container { 
+            width: 360px; 
+            height: 640px; 
+            background-color: #ffffff; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+            overflow: hidden; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            border: 8px solid #333;
+        }
+
+        /* Barra superior */
+        .header { 
+            background-color: #0056b3; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            font-size: 24px; 
+            font-weight: bold; 
+            position: relative;
+        }
+
+        /* Control de las pantallas */
+        .screen { 
+            display: none; 
+            flex: 1; 
+            padding: 20px; 
+            overflow-y: auto; 
+        }
+        .screen.active { 
+            display: block; 
+        }
+
+        /* Diseño de botones grandes y accesibles */
+        .btn { 
+            display: block; 
+            width: 100%; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            font-size: 20px; 
+            font-weight: bold;
+            text-align: left; 
+            color: white; 
+            background-color: #007bff; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15); 
+            transition: background-color 0.2s; 
+        }
+        
+        .btn:hover { background-color: #0056b3; }
+        
+        /* Colores secundarios y de alerta */
+        .btn-secondary { background-color: #28a745; } /* Verde amigable */
+        .btn-secondary:hover { background-color: #1e7e34; }
+        
+        .btn-warning { background-color: #ffc107; color: #333; } 
+        .btn-warning:hover { background-color: #e0a800; }
+
+        .btn-danger { background-color: #dc3545; text-align: center;}
+        .btn-danger:hover { background-color: #c82333; }
+
+        /* Textos */
+        .title { 
+            font-size: 22px; 
+            margin-bottom: 25px; 
+            color: #333; 
+            text-align: center; 
+        }
+        .description {
+            font-size: 18px;
+            color: #555;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Botón de regresar */
+        .back-btn { 
+            background: none; 
+            border: none; 
+            color: white; 
+            font-size: 18px; 
+            position: absolute; 
+            left: 15px; 
+            top: 22px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Asistente</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #e9ecef; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #app-container { width: 360px; height: 640px; background-color: white; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); overflow: hidden; position: relative; border: 8px solid #333; }
+        .header { background-color: #0056b3; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; position: relative; }
+        .screen { display: none; padding: 20px; height: calc(100% - 80px); overflow-y: auto; }
+        .screen.active { display: block; }
+        .btn { display: block; width: 100%; padding: 20px; margin-bottom: 15px; font-size: 18px; font-weight: bold; text-align: left; color: white; background-color: #007bff; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-secondary { background-color: #28a745; }
+        .btn-warning { background-color: #ffc107; color: #333; }
+        .btn-danger { background-color: #dc3545; text-align: center; }
+        .title { font-size: 20px; margin-bottom: 20px; color: #333; text-align: center; }
+        .back-btn { background: none; border: none; color: white; font-size: 18px; position: absolute; left: 10px; top: 20px; cursor: pointer; }
+        .med-card-item { background: #f8f9fa; border-left: 6px solid #28a745; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <div id="home-screen" class="screen active">
+        <div class="header">Mi Asistente</div>
+        <h2 class="title">¿En qué te podemos ayudar hoy?</h2>
+        <button class="btn" onclick="showScreen('tech-screen')">📱 Ayuda con el Celular</button>
+        <button class="btn btn-secondary" onclick="alert('Llamando a un familiar...')">📞 Llamar a un Familiar</button>
+        <button class="btn btn-warning" onclick="abrirAgenda()">💊 Mis Medicinas</button>
+        <button class="btn btn-danger" style="margin-top: 30px;" onclick="alert('Enviando emergencia...')">🚨 EMERGENCIA</button>
+    </div>
+
+    <div id="tech-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('home-screen')">◀ Volver</button>
+            Tecnología
+        </div>
+        <h2 class="title">¿Qué problema tienes?</h2>
+        <button class="btn" onclick="showScreen('remote-support-screen')">🌐 No tengo Internet / WiFi</button>
+        <button class="btn" onclick="showScreen('remote-support-screen')">🔇 No escucho cuando me llaman</button>
+        <button class="btn" onclick="showScreen('remote-support-screen')">📹 Ayuda para videollamada</button>
+        <button class="btn" onclick="showScreen('remote-support-screen')">✉️ No puedo enviar un mensaje</button>
+        <button class="btn btn-danger" style="margin-top: 20px;" onclick="showScreen('remote-support-screen')">👨‍💻 Soporte Remoto</button>
+    </div>
+
+    <div id="remote-support-screen" class="screen">
+        <div class="header">Soporte</div>
+        <h2 class="title">Conectando...</h2>
+        <p style="text-align:center">Estamos contactando a un familiar.</p>
+        <button class="btn btn-danger" onclick="showScreen('home-screen')">Volver</button>
+    </div>
+
+    <div id="med-list-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('home-screen')">◀ Volver</button>
+            Mis Medicinas
+        </div>
+        <div id="medicine-container" style="margin-top: 10px;"></div>
+    </div>
+</div>
+
+<script>
+    // 1. Datos
+    let misMedicinas = [
+        { nombre: "Paracetamol", dosis: "500mg", hora: "08:00 AM" },
+        { nombre: "Metformina", dosis: "850mg", hora: "01:00 PM" },
+        { nombre: "Aspirina", dosis: "100mg", hora: "09:00 PM" }
+    ];
+
+    // 2. Navegación
+    function showScreen(screenId) {
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // 3. Lógica de Medicinas
+    function renderMedicinas() {
+        const contenedor = document.getElementById('medicine-container');
+        contenedor.innerHTML = "";
+        misMedicinas.forEach(med => {
+            contenedor.innerHTML += `
+                <div class="med-card-item">
+                    <h3 style="margin:0;">${med.nombre}</h3>
+                    <p style="margin:5px 0 0; color:#666;">${med.dosis} - <b>${med.hora}</b></p>
+                </div>`;
+        });
+    }
+
+    function abrirAgenda() {
+        renderMedicinas();
+        showScreen('med-list-screen');
+    }
+</script>
+
+</body>
+</html>
+
+  <script>
+    // Función para cambiar entre pantallas
+    function showScreen(screenId) {
+        // 1. Buscamos todas las pantallas y les quitamos la clase "active" para ocultarlas
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(screen => screen.classList.remove('active'));
+        
+        // 2. Buscamos la pantalla específica que queremos mostrar y la activamos
+        document.getElementById(screenId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
